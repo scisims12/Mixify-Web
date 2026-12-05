@@ -1,0 +1,28 @@
+name: Build and security checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      VITE_PARTY_SERVER_URL: https://listen.mixify.co.in
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: engine/package-lock.json
+      - run: npm ci --prefix engine
+      - run: npm run typecheck
+      - run: npm run test
+      - run: npm run build
+      - name: Audit dependencies (high and critical)
+        if: always()
+        run: npm audit --prefix engine --audit-level=high
