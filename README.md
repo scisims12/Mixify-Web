@@ -191,7 +191,7 @@ Mixify-Web/
 
 <p align="center">
   <a href="https://github.com/scisims12/Mixify-Web">
-    <img src="https://img.shields.io/github/stars/scisims12/Mixify-Web?style=for-the-badge&logo=github&label=Star%20Mixify%20Web&labelColor=24212B&color=9D8963" height="30" />
+    <img src="https://img.shields.io/badge/Star-Mixify_Web-0BBF9A?style=for-the-badge&logo=github&logoColor=white&labelColor=24212B" height="30" />
   </a>
 </p>
 
