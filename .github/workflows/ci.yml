@@ -14,7 +14,7 @@ jobs:
       VITE_PARTY_SERVER_URL: https://listen.mixify.co.in
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '24'
           cache: npm
