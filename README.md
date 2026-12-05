@@ -1,90 +1,151 @@
+<div align="center">
+
+<a href="https://music.mixify.co.in/home">
+  <img src="engine/app/public/icon-512.png" width="112" alt="Mixify logo" />
+</a>
+
 # Mixify Web Player
 
-A browser-based music experience adapted from BitChord, with Mixify branding, music discovery, playlists, persistent playback and Listen Together.
+**Your music. Your library. Right in your browser.**
 
-**Live player:** https://music.mixify.co.in/home
+A modern browser music experience, adapted from BitChord and maintained with Mixify branding and integrations.
 
-## Development
+![Web Player](https://img.shields.io/badge/Platform-Web-0BBF9A?style=for-the-badge)
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+![GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-0BBF9A?style=for-the-badge)
 
-Install a Node.js version supported by the installed Vite release, then run:
+**[Launch Web Player](https://music.mixify.co.in/home)** · [Mixify Website](https://mixify.co.in/) · [Project Case Study](https://portfolio.mixify.co.in/mixify-web.html)
+
+</div>
+
+---
+
+## The Mixify experience
+
+Mixify brings music discovery, your library and playback controls into one browser-based interface. It builds on the open-source BitChord project, with Mixify-specific branding, extension integration and runtime configuration.
+
+| Experience | What it offers |
+| :--- | :--- |
+| Music discovery | Search and browse music through supported integrations. |
+| Your library | Organise playlists, favourites and recently played tracks. |
+| Persistent player | Keep playback controls close while navigating the interface. |
+| Listen Together | Connect through the configured shared-listening server. |
+| Browser extension | Connect the player to supported browser integrations. |
+| Responsive interface | Mixify branding across desktop and mobile layouts. |
+
+## Preview
+
+<div align="center">
+  <a href="https://portfolio.mixify.co.in/mixify-web.html">
+    <img src="https://portfolio.mixify.co.in/mixify-web-player-preview.png" alt="Original Mixify Web Player promotional preview" width="900" />
+  </a>
+  <p><em>Mixify Web Player — original project preview hosted on the portfolio.</em></p>
+</div>
+
+## Technology stack
+
+| Layer | Tools |
+| :--- | :--- |
+| Interface | React, TypeScript, Tailwind CSS |
+| Build tooling | Vite, npm |
+| State and data | Zustand, TanStack Query |
+| Playback integrations | YouTube.js, HLS.js, Shaka Player |
+| Testing | Vitest |
+| Browser integration | Mixify-branded Chromium extension |
+
+## Getting started
+
+Use a Node.js version supported by the project's Vite release, with npm installed.
 
 ```bash
+git clone https://github.com/scisims12/Mixify-Web.git
+cd Mixify-Web
 npm ci --prefix engine
+```
+
+Copy `engine/app/.env.example` to `engine/app/.env.local`. Configure the public runtime values for your deployment.
+
+| Variable | Purpose |
+| :--- | :--- |
+| `VITE_EXTENSION_ID_CHROMIUM` | Compatible Chromium extension identifier |
+| `VITE_PARTY_SERVER_URL` | Listen Together server URL; required for the build |
+| `VITE_ANDROID_APP_URL` | Android app download destination |
+
+Vite client-side environment variables are exposed to browsers. Never place private credentials in them.
+
+```bash
 npm run dev
 ```
 
-Copy `engine/app/.env.example` to `engine/app/.env.local` and configure the public runtime settings for your deployment. Do not commit credentials or local environment files.
+Open the local URL printed by Vite. For the default development port, visit `http://localhost:5173/home`.
 
-```bash
-npm run typecheck
-npm run test
-npm run build
+### Browser extension (local testing)
+
+1. Open `chrome://extensions` in Chromium or Chrome.
+2. Enable Developer mode and choose **Load unpacked**.
+3. Select `engine/extension/mixify-chrome`.
+4. Visit the local player's `/extension` page to check detection.
+5. Test supported integrations using your own accounts and permissions.
+
+The bundled extension contains adapted compiled code for local testing. Store publication requires a fully source-built, policy-reviewed extension and corresponding-source compliance.
+
+### Development commands
+
+| Command | Purpose |
+| :--- | :--- |
+| `npm run dev` | Start the development server |
+| `npm run typecheck` | Check TypeScript |
+| `npm run test` | Run tests |
+| `npm run build` | Create a production build |
+| `npm run preview` | Preview the production build |
+
+## Project structure
+
+```text
+Mixify-Web/
+├── engine/
+│   ├── app/          # Running web application
+│   ├── shared/       # Shared code
+│   ├── extension/    # Browser extension
+│   ├── docs/         # Technical documentation
+│   ├── fixtures/     # Test fixtures
+│   ├── LICENSE
+│   └── NOTICE.md
+├── src/              # Retained reference, not the running app
+├── public/
+├── package.json
+├── LICENSE
+└── NOTICE.md
 ```
 
-The running application is under `engine/app/src`; the top-level `src` directory is retained as a reference.
+## Mixify-specific work
 
-## Attribution and licensing
+- Mixify branding across the sidebar, settings, extension page and mobile banner.
+- Shared launcher identity across web and extension surfaces.
+- Independent extension identity and Mixify bridge protocol.
+- Runtime configuration for Listen Together and Android app links.
+- Existing music preference keys preserved for compatibility.
 
-Mixify is an adaptation of [BitChord](https://github.com/kushagrasinghx/BitChord), not an independently authored playback engine. Original credits, GPL-3.0 license and component notices are preserved in `engine/NOTICE.md`, `engine/LICENSE` and the relevant source directories. AutoMix retains its AGPL-3.0 notices.
+## Credits & open-source licences
 
-The bundled browser extension requires corresponding-source and publication-policy review before public distribution. Third-party integrations depend on their respective permissions and terms. This preparation does not certify license compliance or a successful build.
+Mixify Web Player is an adaptation of **[BitChord by kushagrasinghx](https://github.com/kushagrasinghx/BitChord)**, based on upstream commit `21356206de5594ca0bdaf4680ca2db68a2287729`. The original playback engine is not claimed as independently authored by Mixify.
 
-## Existing setup and adaptation notes
+- [GNU GPL-3.0 licence](LICENSE)
+- [Original attribution and modification notice](engine/NOTICE.md)
+- [AutoMix AGPL-3.0 licence](engine/app/src/playback/automix/LICENSE) and [notice](engine/app/src/playback/automix/NOTICE.md)
 
-# Mixify web player — branded local version
+Distribution must include the applicable licence notices and exact corresponding source for published modified builds. Third-party services remain subject to their permissions and terms. The bundled extension and release build require further compliance review; no build or compliance certification is claimed here.
 
-This source ZIP updates the **actual running project** (the npm script uses `engine/app/src`).
-The top-level `src/` remains an unused reference and is not the running web app.
+---
 
-## Install on Windows
-1. **Stop** the running dev server (`Ctrl+C`). Back up your existing `mixify-web` folder.
-2. Extract these files into that folder, **overwriting when asked**. Do not delete your
-   existing `node_modules` folder: it is deliberately excluded from this ZIP.
-3. Install the included Chrome extension: open `chrome://extensions`, turn on
-   Developer mode, click **Load unpacked** and select
-   `Desktop\mixify-web\engine\extension\mixify-chrome`.
-4. Restart the dev server from `Desktop\mixify-web`:
+<div align="center">
 
-   ```powershell
-   npm run dev
-   ```
+**Mixify · Music without boundaries**
 
-5. Open `http://localhost:5173/extension` in the same Chrome profile.
-   It should detect the independent Mixify extension (ID `ejgdckkackjkfjgedmdeonnkjmkokeef`).
-6. From `http://localhost:5173/home` test search, play/pause, YouTube Music login,
-   Spotify, and optional Discord integration.
+[Web Player](https://music.mixify.co.in/home) · [Android App](https://mixify.co.in/) · [Portfolio](https://portfolio.mixify.co.in/)
 
-To rebuild the web site: `npm run typecheck` then `npm run build`.
-Original developer information and license notices remain under `engine/NOTICE.md`
-and `engine/LICENSE`. The upstream public Listen Together server URL is **unchanged**;
-replace `VITE_PARTY_SERVER_URL` only after deploying your compatible backend.
+Maintained and adapted by [Priyanshu Sharma](https://github.com/scisims12).
 
-## What's different?
-- Sidebar, Settings, Extension page, mobile banner and playback error messages say Mixify.
-- Player favicon and logo mark use the official Mixify Android launcher M logo.
-- Mixify-branded extension packages are available on the site at `/extension`.
-- Web and extension use the `mixify-bridge` protocol channel and `mixify-events` port.
-- Extension ID is separate from BitChord. Old BitChord extension won't satisfy Mixify.
-- The `VITE_EXTENSION_ID_CHROMIUM` value in `engine/app/.env` is set to Mixify's key.
-- Existing music settings/data keys are deliberately preserved to avoid lost preferences.
-
-**Important:** this includes an adapted compiled extension for local testing, based on
-bundles from your upload. Store publication requires a fresh, fully source-built and
-policy-reviewed extension. Playback still depends on supported upstream integrations.
-
-## Original Android Mixify app icon
-
-The web favicon, desktop/mobile player logo and browser extension toolbar use the
-same official Mixify Android launcher vector (dark navy rounded tile, teal M,
-orange play wedge). If the old favicon persists, hard-refresh the webpage;
-Chrome extension icon changes need the extension Reload button at
-`chrome://extensions`.
-
-## Settings / legal notices
-The long About Mixify attribution paragraph was removed from the Settings UI.
-A small Open-source licences link at the bottom opens /legal/. The corresponding
-source license and original attribution notices remain under engine/ and are
-also copied to engine/app/public/legal/ for deployed visibility.
-
-Provide users the exact corresponding source for the published modified build
-under GPL-3.0 and applicable component licenses.
+</div>
