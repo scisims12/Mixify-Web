@@ -18,7 +18,13 @@ A modern browser music experience with a custom Mixify interface, music discover
 
 **[Launch Web Player](https://music.mixify.co.in/home)** · [Mixify Website](https://mixify.co.in/) · [Project Case Study](https://portfolio.mixify.co.in/mixify-web.html)
 
+<p align="center"><a href="#the-mixify-experience">Features</a> · <a href="#preview">Preview</a> · <a href="#getting-started">Setup</a> · <a href="#community--support">Support</a> · <a href="#credits--open-source-licences">Licences</a> · <a href="https://music.mixify.co.in/home">Web Player</a></p>
+
 </div>
+
+> <img src="https://img.shields.io/badge/Important-0BBF9A?style=flat-square&logo=info&logoColor=white" alt="Important" />
+>
+> Mixify Web Player is an independent third-party music client. It is not affiliated with, endorsed by, or sponsored by Google, YouTube or YouTube Music. Use it in accordance with applicable laws and service terms.
 
 ---
 
