@@ -37,7 +37,7 @@ Mixify brings music discovery, your library and playback controls into one brows
 
 ## Preview
 
-> <img src="https://img.shields.io/badge/Important-00DDB3?style=flat-square&logo=info&logoColor=white" alt="Important" />
+> **⚠️ Important — Independent music client**
 >
 > Mixify Web Player is an independent third-party music client. It is not affiliated with, endorsed by, or sponsored by Google, YouTube or YouTube Music. Use it in accordance with applicable laws and service terms.
 
