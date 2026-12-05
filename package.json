@@ -1,0 +1,15 @@
+{
+  "name": "mixify-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "GPL-3.0-only",
+  "scripts": {
+    "dev": "npm --prefix engine run dev",
+    "build": "npm --prefix engine run build",
+    "test": "npm --prefix engine run test",
+    "typecheck": "npm --prefix engine run typecheck",
+    "preview": "npm --prefix engine run preview"
+  },
+  "description": "Mixify adaptation of the original BitChord web player; see engine/NOTICE.md"
+}

@@ -1,0 +1,30 @@
+/search
+  X-Robots-Tag: noindex, follow
+/search/*
+  X-Robots-Tag: noindex, follow
+/library
+  X-Robots-Tag: noindex, follow
+/library/*
+  X-Robots-Tag: noindex, follow
+/playlist/*
+  X-Robots-Tag: noindex, follow
+/album/*
+  X-Robots-Tag: noindex, follow
+/artist/*
+  X-Robots-Tag: noindex, follow
+/browse/*
+  X-Robots-Tag: noindex, follow
+/spotify
+  X-Robots-Tag: noindex, follow
+/spotify/*
+  X-Robots-Tag: noindex, follow
+/settings
+  X-Robots-Tag: noindex, follow
+/settings/*
+  X-Robots-Tag: noindex, follow
+/invite/*
+  X-Robots-Tag: noindex, follow
+/listen
+  X-Robots-Tag: noindex, follow
+/debug
+  X-Robots-Tag: noindex, follow

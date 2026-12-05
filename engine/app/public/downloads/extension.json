@@ -1,0 +1,8 @@
+{
+  "version": "0.4.6",
+  "builtAt": "2026-11-30T06:35:27.487248+00:00",
+  "files": {
+    "chrome": "mixify-extension-chrome (0.4.6).zip",
+    "firefox": "mixify-extension-firefox (0.4.6).zip"
+  }
+}

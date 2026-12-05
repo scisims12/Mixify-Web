@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import { parseSongs, time, readSongs } from './src/music.ts';
+import { callBridge } from './src/bridge.ts';
+const row = { musicResponsiveListItemRenderer: { playlistItemData: { videoId: 'cWMxCE2HTag' }, flexColumns: [{ musicResponsiveListItemFlexColumnRenderer: { text: { runs: [{ text: 'Softly' }] } } }, { musicResponsiveListItemFlexColumnRenderer: { text: { runs: [{ text: 'Karan Aujla' }] } } }] } };
+const response = { contents: { tabbedSearchResultsRenderer: { tabs: [{ tabRenderer: { content: { sectionListRenderer: { contents: [{ musicShelfRenderer: { contents: [row, row, {}] } }] } } } }] } } };
+assert.equal(parseSongs(response).length, 1, 'Duplicate search results are removed');
+assert.equal(parseSongs(response)[0].artist, 'Karan Aujla');
+assert.deepEqual(parseSongs({ error: 'Unavailable' }), []);
+assert.equal(time(194), '3:14');
+globalThis.localStorage = { getItem: () => '{broken json' };
+assert.deepEqual(readSongs('test'), []);
+globalThis.localStorage.getItem = () => JSON.stringify([{ title: 'Invalid', artist: 'Unknown', videoId: '<script>' }]);
+assert.deepEqual(readSongs('test'), []);
+await assert.rejects(callBridge('yt.authState'), /extension enabled/);
+console.log('Passed: search parsing, duplicate removal, storage recovery, time formatting, missing extension.');

@@ -1,0 +1,10 @@
+Mixify Web Player SEO update
+Use the project root. Install dependencies: npm --prefix engine ci
+Build: npm run build
+Upload ONLY engine/app/dist to existing Cloudflare Pages project mixify-player, Preview first, then Production after testing.
+Check /home, /new, /extension, /sitemap.xml, /robots.txt, /mixify-preview.jpg and extension detection.
+Check X-Robots-Tag: noindex, follow on /settings and /library/playlists. Noindex is not access control.
+Submit https://music.mixify.co.in/sitemap.xml in Google Search Console after production deployment.
+The homepage canonical is /home because the existing app redirects / there.
+Static metadata is generated for the three public pages; dynamic detail and song tab titles are browser-side only. The extension-dependent SPA remains unchanged visually; search engine indexing/ranking is not guaranteed.
+Full build not verified here: npm offline cache missing dependencies; use Node >=22.22.0 per locked react-router package.

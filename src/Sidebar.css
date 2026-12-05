@@ -1,0 +1,21 @@
+.sidebar.reference-sidebar{width:260px;padding:27px 12px 20px 20px;background:#232323;border-right:0;color:#dedede;height:100dvh;z-index:45}
+.reference-brand{display:flex;align-items:center;gap:9px;margin:0 0 25px;padding:2px 8px 0;height:27px;flex-shrink:0;font-size:21px;font-weight:750;letter-spacing:-.6px;text-align:left}
+.reference-brand>svg{width:22px;height:22px}
+.reference-scroll{min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#454545 transparent;flex:1;padding-bottom:16px}
+.reference-nav-item{display:flex;align-items:center;gap:12px;width:100%;height:38px;padding:0 8px;text-align:left;color:#ddd;font-size:14px;font-weight:550;border-radius:9px;white-space:nowrap}
+.reference-nav-item>svg{width:16px;height:18px;flex-shrink:0}
+.reference-nav-item:hover{background:#2b2b2b;color:#fff}
+.reference-nav-item.selected{background:#303030;color:#eee}
+.reference-nav-item.selected>svg{color:#ff4565}
+.reference-group{margin-top:21px}
+.reference-group h2{font-family:inherit;font-size:12.5px;font-weight:700;letter-spacing:0;color:#a4a4a4;padding:0 8px;margin:0 0 4px;line-height:20px}
+.reference-bottom{flex-shrink:0;padding-top:10px}
+.reference-profile{display:flex;align-items:center;gap:10px;padding:9px 4px;width:100%;text-align:left;color:#ddd;font-size:14px;font-weight:500;border-radius:8px;margin-top:5px;min-height:45px}
+.reference-profile:hover{background:#2b2b2b}
+.reference-avatar{width:24px;height:24px;display:grid;place-items:center;border-radius:50%;background:#e5eeee;color:#3b555d;font-size:12px;font-weight:700;flex-shrink:0}
+.reference-bottom-row{display:flex;align-items:center;justify-content:space-between;gap:6px;padding-top:5px}
+.reference-bottom-row button{padding:7px 4px;font-size:12px;font-weight:550;color:#ddd;min-height:32px}
+.reference-bottom-row button:last-child{color:#aaa;padding-right:6px;display:grid;place-items:center}
+.reference-bottom-row button:hover{color:#fff}
+@media(min-width:801px){.app-shell>main{margin-left:260px}.app-shell>.player-bar{left:282px}}
+@media(max-width:800px){.sidebar.reference-sidebar{width:260px;max-width:calc(100vw - 44px)}.app-shell>.nav-backdrop{z-index:44}}
