@@ -20,10 +20,6 @@ A modern browser music experience with a custom Mixify interface, music discover
 
 </div>
 
-> <img src="https://img.shields.io/badge/Important-0BBF9A?style=flat-square&logo=info&logoColor=white" alt="Important" />
->
-> Mixify Web Player is an independent third-party music client. It is not affiliated with, endorsed by, or sponsored by Google, YouTube or YouTube Music. Use it in accordance with applicable laws and service terms.
-
 ---
 
 ## The Mixify experience
@@ -40,6 +36,11 @@ Mixify brings music discovery, your library and playback controls into one brows
 | Responsive interface | Mixify branding across desktop and mobile layouts. |
 
 ## Preview
+
+> <img src="https://img.shields.io/badge/Important-00DDB3?style=flat-square&logo=info&logoColor=white" alt="Important" />
+>
+> Mixify Web Player is an independent third-party music client. It is not affiliated with, endorsed by, or sponsored by Google, YouTube or YouTube Music. Use it in accordance with applicable laws and service terms.
+
 
 <div align="center">
   <a href="https://portfolio.mixify.co.in/mixify-web.html">
