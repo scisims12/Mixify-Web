@@ -53,7 +53,7 @@ Mixify brings music discovery, your library and playback controls into one brows
 | State and data | Zustand, TanStack Query |
 | Playback integrations | YouTube.js, HLS.js, Shaka Player |
 | Testing | Vitest |
-| Browser integration | Mixify-branded Chromium extension |
+| Browser integration | Mixify-branded Chrome / Chromium and Firefox extensions |
 
 ## Getting started
 
@@ -83,11 +83,23 @@ Open the local URL printed by Vite. For the default development port, visit `htt
 
 ### Browser extension (local testing)
 
+#### Chrome / Chromium
+
 1. Open `chrome://extensions` in Chromium or Chrome.
 2. Enable Developer mode and choose **Load unpacked**.
 3. Select `engine/extension/mixify-chrome`.
 4. Visit the local player's `/extension` page to check detection.
 5. Test supported integrations using your own accounts and permissions.
+
+#### Firefox (128 or newer)
+
+1. Download the Firefox ZIP from the [Mixify extension page](https://music.mixify.co.in/extension), or use the [bundled Firefox 0.4.6 ZIP](engine/app/public/downloads/mixify-extension-firefox%20%280.4.6%29.zip).
+2. Extract the ZIP to a folder.
+3. Open `about:debugging#/runtime/this-firefox` in Firefox.
+4. Click **Load Temporary Add-on** and select `manifest.json` inside the extracted extension folder.
+5. Open the Mixify `/extension` page to verify detection.
+
+**Note:** Firefox removes temporary add-ons when the browser quits. Repeat the loading step after restarting Firefox. A signed permanent add-on is not included in this setup.
 
 The bundled extension contains adapted compiled code for local testing. Store publication requires a fully source-built, policy-reviewed extension and corresponding-source compliance.
 
