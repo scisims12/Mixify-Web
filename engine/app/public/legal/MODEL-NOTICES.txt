@@ -1,0 +1,5 @@
+Model provenance and licence review
+
+beat_this_final0_q8.onnx: the existing source identifies CPJKU Beat This! final0, converted to ONNX and quantized. Upstream confirms MIT for code and published weights: https://github.com/CPJKU/beat_this
+vocals_umxhq_int8.onnx: existing source identifies Open-Unmix UMX-HQ, converted to ONNX. Upstream: https://github.com/sigsep/open-unmix-pytorch ; checkpoint record https://doi.org/10.5281/zenodo.3370489 . The source claims MIT; exact checkpoint licence and binary provenance need verification.
+The model front-end source retains Orchard and BitChord copyright and AGPL notices. Exact export scripts, checkpoint hashes, applicable full copyright/licence texts and deployed binary provenance remain release-review requirements. This inventory is not a certification.
