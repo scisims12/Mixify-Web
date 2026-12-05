@@ -13,7 +13,7 @@
   },
   "dependencies": {
     "@tanstack/react-query": "^5.104.3",
-    "@tanstack/react-virtual": "^3.14.19",
+    "@tanstack/react-virtual": "^3.14.31",
     "@uimaxbai/am-lyrics": "^1.8.2",
     "bgutils-js": "^4.0.3",
     "essentia.js": "^0.1.3",
