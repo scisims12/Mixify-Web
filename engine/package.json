@@ -12,7 +12,7 @@
     "preview": "vite preview --config app/vite.config.ts"
   },
   "dependencies": {
-    "@tanstack/react-query": "^5.104.3",
+    "@tanstack/react-query": "^5.108.7",
     "@tanstack/react-virtual": "^3.14.31",
     "@uimaxbai/am-lyrics": "^1.8.2",
     "bgutils-js": "^4.0.3",
