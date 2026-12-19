@@ -14,7 +14,7 @@
   "dependencies": {
     "@tanstack/react-query": "^5.108.7",
     "@tanstack/react-virtual": "^3.14.34",
-    "@uimaxbai/am-lyrics": "^1.10.0",
+    "@uimaxbai/am-lyrics": "^1.11.2",
     "bgutils-js": "^4.0.3",
     "essentia.js": "^0.1.3",
     "googlevideo": "^4.1.1",
