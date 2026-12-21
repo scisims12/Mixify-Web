@@ -4,7 +4,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { settingsUi } from './settingsStyles';
 import type { ReactNode } from 'react';
 
-const repository = 'https://github.com/MixifyTeam/Mixify';
+const repository = 'https://github.com/scisims12/Mixify-Web';
 const website = 'https://mixify.co.in';
 const links = {
   instagram: import.meta.env.VITE_ABOUT_INSTAGRAM_URL || 'https://www.instagram.com/sharmaajikabadabeta',
@@ -28,7 +28,7 @@ export default function AboutPage() {
     <PageHeader title="About Mixify" />
     <div className={settingsUi.body}>
       <section className={`${settingsUi.group} flex flex-col items-center gap-3 px-6 py-8 text-center`}>
-        <img src="/developer-avatar.png" alt="Developer avatar" className="size-24 rounded-full object-cover" />
+        <img src="/developer-avatar.png" alt="Priyanshu Sharma" className="size-24 rounded-full object-cover" />
         <div><h2 className="type-header-emphasized">Priyanshu Sharma</h2><p className="type-body text-secondary mt-1">Developer</p></div>
         <div className="flex gap-4 mt-3"><Social href={links.developerWebsite} label="Developer website"><Globe size={21}/></Social><Social href={links.developerGithub} label="Developer GitHub"><FaGithub size={21}/></Social><Social href={links.instagram} label="Instagram"><FaInstagram size={21}/></Social></div>
       </section>

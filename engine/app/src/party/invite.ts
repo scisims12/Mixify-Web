@@ -1,3 +1,4 @@
+import { previousNamespace } from '../compat';
 /**
  * Cross-platform Mixify Listen Together invitations.
  * Current Android builds share https://mixify.co.in/listen?code=ABC123&v=107.
@@ -33,7 +34,7 @@ export function parseInvite(value: string): { code: string; serverUrl: string | 
     return null;
   }
   const server = sanitizeServerUrl(url.searchParams.get('server'));
-  if ((url.protocol === 'mixify:' || url.protocol === 'bitchord:') && url.host.toLowerCase() === 'party') {
+  if ((url.protocol === 'mixify:' || (previousNamespace && url.protocol === previousNamespace + ':')) && url.host.toLowerCase() === 'party') {
     const code = cleanCode(url.pathname.replace(/^\/+|\/+$/g, '') || url.searchParams.get('code') || '');
     return code ? { code, serverUrl: server } : null;
   }

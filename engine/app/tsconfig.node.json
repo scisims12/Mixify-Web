@@ -15,10 +15,10 @@
       "signalsmith-stretch": [
         "./src/playback/automix/engine/stretch-types.d.ts"
       ],
-      "@bitchord/shared": [
+      "@mixify/shared": [
         "../shared/src/index.ts"
       ],
-      "@bitchord/shared/bridge": [
+      "@mixify/shared/bridge": [
         "../shared/src/bridge/index.ts"
       ]
     }

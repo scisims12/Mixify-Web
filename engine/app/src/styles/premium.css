@@ -1,0 +1,91 @@
+/* Mixify premium layer. Unlayered on purpose, so it outranks Tailwind utilities.
+   Remove its import in main.tsx to get the old look back. */
+
+@property --mix-glow {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #1f4a42;
+}
+
+.mixify-frame {
+  --mix-accent: #00ddb3;
+  transition: --mix-glow 1.2s ease;
+}
+
+@media (prefers-color-scheme: dark) {
+  .mixify-frame {
+    --keyColor: #00ddb3;
+    --keyColor-rgb: 0, 221, 179;
+    --keyColor-rollover: #29e8c5;
+    --keyColor-pressed: #00c29d;
+    --keyColorBG: #00a888;
+  }
+}
+
+/* Ambient glow that follows the playing song */
+@media (min-width: 484px) {
+  .mixify-frame .mixify-library { border-radius: 16px; }
+  .mixify-frame #scrollable-page {
+    border-radius: 16px;
+    background:
+      radial-gradient(90% 420px at 15% 0, color-mix(in srgb, var(--mix-glow) 75%, transparent), transparent),
+      radial-gradient(70% 360px at 90% 0, color-mix(in srgb, var(--mix-glow) 40%, #2a1f55), transparent),
+      #121314;
+  }
+}
+
+.mixify-listen-glyph { background: var(--mix-accent); color: #061512; }
+
+/* Shelves ease in */
+#scrollable-page section[aria-label] { animation: mix-in 0.55s ease-out backwards; }
+#scrollable-page section[aria-label]:nth-of-type(2) { animation-delay: 0.08s; }
+#scrollable-page section[aria-label]:nth-of-type(3) { animation-delay: 0.16s; }
+
+/* Cards and rows */
+.mix-card, .mix-row { transition: box-shadow 0.3s, background-color 0.25s; }
+.mix-card img, .mix-row img {
+  transition: opacity 0.25s ease-in, transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.mix-card:hover img { transform: scale(1.07); }
+.mix-row:hover img { transform: scale(1.12); }
+.mix-card:hover { box-shadow: 0 14px 34px color-mix(in srgb, var(--mix-accent) 28%, transparent); }
+.mix-row { border-radius: 10px; }
+.mix-row:hover { background: rgb(255 255 255 / 0.07); }
+.mix-platter { transform: translateY(10px); transition: transform 0.25s, background-color 0.2s; }
+.mix-card:hover .mix-platter, .mix-platter:focus-visible { transform: none; }
+
+/* Player */
+.mix-player { transition: box-shadow 0.6s; }
+.mix-player[data-playing] {
+  box-shadow:
+    0 0 36px color-mix(in srgb, var(--mix-glow) 70%, transparent),
+    0 0 14px color-mix(in srgb, var(--mix-accent) 25%, transparent);
+}
+.mix-player button svg { transition: transform 0.15s; }
+.mix-player button:hover:not(:disabled) svg { transform: scale(1.15); }
+.mix-player button:active:not(:disabled) svg { transform: scale(0.9); }
+.mix-lcd [data-scrubber] [aria-hidden] > div:last-child { background: var(--mix-accent); }
+
+.mix-lcd .mix-disc { border-radius: 50%; }
+.mix-lcd .mix-disc img { animation: mix-spin 8s linear infinite paused; }
+.mix-lcd[data-playing] .mix-disc img { animation-play-state: running; }
+
+.mix-eq { display: none; align-items: flex-end; gap: 2px; height: 11px; margin-left: 6px; flex: none; }
+.mix-lcd[data-playing] .mix-eq { display: flex; }
+.mix-eq i {
+  width: 2px;
+  height: 100%;
+  background: var(--mix-accent);
+  transform-origin: bottom;
+  animation: mix-eq 0.7s ease-in-out infinite alternate;
+}
+.mix-eq i:nth-child(2) { animation-delay: -0.45s; }
+.mix-eq i:nth-child(3) { animation-delay: -0.2s; }
+
+@keyframes mix-in { from { opacity: 0; transform: translateY(18px); } }
+@keyframes mix-spin { to { transform: rotate(360deg); } }
+@keyframes mix-eq { from { transform: scaleY(0.25); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .mix-lcd .mix-disc img, .mix-eq i { animation: none; }
+}

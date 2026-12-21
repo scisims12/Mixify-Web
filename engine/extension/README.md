@@ -1,7 +1,9 @@
 # Mixify companion extension — local preview
 
-Original code: BitChord GPL-3.0, https://github.com/kushagrasinghx/BitChord
-This version starts from the BitChord 0.4.4 extension bundles supplied in the user ZIP,
+Mixify developer: Priyanshu Sharma
+
+Upstream extension by Kushagra Singh and contributors (GPL-3.0), https://api.github.com/repositories/1330968562
+This version starts from the upstream 0.4.4 extension bundles,
 then patches branding, origin allowlists, public key, Firefox ID and bridge channel.
 It retains core playback, YouTube Music and Spotify integrations. Discord is optional.
 This is a **rebranded unpacked development build**, not a source-build or audited store submission.

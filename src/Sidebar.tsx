@@ -60,7 +60,7 @@ export default function Sidebar({ open, view, connection, connected, navigate, s
       </nav>
     </div>
     <div className="reference-bottom">
-      {item('BitChord Extension', 'extension', () => { reconnect(); notify(connection + '. Enable the BitChord extension in Chrome for YouTube Music search.'); })}
+      {item('Mixify Extension', 'extension', () => { reconnect(); notify(connection + '. Enable the Mixify extension in Chrome for YouTube Music search.'); })}
       <button className="reference-profile" onClick={() => notify(connected ? connection : 'Your library is saved on this device. No Mixify account is connected.')}><span className="reference-avatar">M</span><span>Your library</span></button>
       <div className="reference-bottom-row"><button onClick={() => notify('The Mixify Android app is not available yet. You can use this web player on your phone.')}>Get the Android app</button><button aria-label="Connection settings" title="Connection settings" onClick={() => { reconnect(); notify(connection); }}><NavIcon name="settings" /></button></div>
     </div>

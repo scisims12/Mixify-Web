@@ -70,5 +70,6 @@
   "action": {
     "default_title": "Mixify",
     "default_popup": "popup.html"
-  }
+  },
+  "author": "Priyanshu Sharma"
 }
