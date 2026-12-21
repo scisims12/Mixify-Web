@@ -39,7 +39,7 @@ export default defineConfig(({ command, mode }) => {
       DEV_EXTENSION_ID: JSON.stringify(devExtensionId()),
     },
     resolve: {
-      alias: { '@': fileURLToPath(new URL('./src', import.meta.url)), '@bitchord/shared/bridge': fileURLToPath(new URL('../shared/src/bridge/index.ts', import.meta.url)), '@bitchord/shared': fileURLToPath(new URL('../shared/src/index.ts', import.meta.url)) },
+      alias: { '@': fileURLToPath(new URL('./src', import.meta.url)), '@mixify/shared/bridge': fileURLToPath(new URL('../shared/src/bridge/index.ts', import.meta.url)), '@mixify/shared': fileURLToPath(new URL('../shared/src/index.ts', import.meta.url)) },
     },
     // AutoMix's analysis worker (playback/automix): essentia.js's 2021-era
     // Emscripten glue breaks under dep pre-bundling, and the worker is a module.

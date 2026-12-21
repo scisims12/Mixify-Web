@@ -11,5 +11,6 @@
     "typecheck": "npm --prefix engine run typecheck",
     "preview": "npm --prefix engine run preview"
   },
-  "description": "Mixify adaptation of the original BitChord web player; see engine/NOTICE.md"
+  "description": "Mixify Web Player by Priyanshu Sharma. Third-party credits are listed in engine/NOTICE.md.",
+  "author": "Priyanshu Sharma"
 }

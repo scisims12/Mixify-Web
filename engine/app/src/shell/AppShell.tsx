@@ -11,6 +11,8 @@ import { config } from '@/config';
 import { useExtension } from '@/extension/useExtension';
 import { isMobileBrowser } from '@/lib/platform';
 import { useUi } from '@/state/ui';
+import { useArtworkColor } from '@/lib/artworkColor';
+import { usePlayer } from '@/state/player';
 import { useKeyboardShortcuts } from './useKeyboardShortcuts';
 import { Banner, bannerButtonClass } from './Banner';
 import { MobileTopBar } from './MobileTopBar';
@@ -40,6 +42,8 @@ export function AppShell() {
   useEffect(() => { if (viewport < 484) setExpanded(false); }, [viewport]);
   const changeWidth = (value: number) => { const next = value < 150 ? 76 : Math.min(maxWidth, Math.max(220, value)); setWidth(next); try { localStorage.setItem('mixify-sidebar-width', String(next)); } catch { /* storage disabled */ } };
   useKeyboardShortcuts();
+  // The playing song's colour, for the ambient glow (styles/premium.css).
+  const glow = useArtworkColor(usePlayer((s) => s.nowPlaying?.artworkUrl));
   useDiscordPresence();
   // Listen Together: pick a party back up after a reload, and keep the player in step with it.
   useEffect(() => {
@@ -84,7 +88,7 @@ export function AppShell() {
   }
 
   return (
-    <div data-library-expanded={expanded} className="mixify-frame grid h-full grid-rows-[minmax(0,1fr)_auto]" style={{ "--web-navigation-width": `${actualWidth}px` } as CSSProperties}>
+    <div data-library-expanded={expanded} className="mixify-frame grid h-full grid-rows-[minmax(0,1fr)_auto]" style={{ "--web-navigation-width": `${actualWidth}px`, ...(glow && { "--mix-glow": glow.background }) } as CSSProperties}>
       {/* The side panel slides in from beyond the right edge; never let it scroll the page. */}
       <div className="relative min-h-0 overflow-hidden">
         <Sidebar expanded={expanded} collapsed={!expanded && actualWidth < 150} onCollapse={() => { setExpanded(false); changeWidth(actualWidth < 150 ? 280 : 76); }} onExpand={() => setExpanded(v => !v)} onRestore={() => setExpanded(false)} />

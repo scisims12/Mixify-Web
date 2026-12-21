@@ -76,6 +76,7 @@ Copy `engine/app/.env.example` to `engine/app/.env.local`. Configure the public 
 | :--- | :--- |
 | `VITE_EXTENSION_ID_CHROMIUM` | Compatible Chromium extension identifier |
 | `VITE_PARTY_SERVER_URL` | Listen Together server URL; required for the build |
+| `VITE_COMPAT_NAMESPACE` | Existing server protocol prefix, without `.v1`. Set before building to migrate saved settings and support earlier invites. |
 | `VITE_ANDROID_APP_URL` | Android app download destination |
 
 Vite client-side environment variables are exposed to browsers. Never place private credentials in them.
@@ -144,7 +145,7 @@ Mixify-Web/
 - Shared launcher identity across web and extension surfaces.
 - Independent extension identity and Mixify bridge protocol.
 - Runtime configuration for Listen Together and Android app links.
-- Existing music preference keys preserved for compatibility.
+- Existing player preferences can migrate to Mixify storage when the previous namespace is configured.
 
 <h2 align="center">Community &amp; Support</h2>
 
@@ -215,7 +216,7 @@ Follow the [getting started guide](#getting-started) for installation, browser e
 
 ## Credits & open-source licences
 
-The Mixify Web Player theme and interface design are customised by Priyanshu Sharma. The repository's existing source notices identify **[BitChord by kushagrasinghx](https://github.com/kushagrasinghx/BitChord)** as an upstream code foundation (commit `21356206de5594ca0bdaf4680ca2db68a2287729`). This attribution is for reused source code and components, not a claim that BitChord designed the current Mixify theme. Original copyright and component licences remain intact.
+Priyanshu Sharma developed the Mixify interface and theme. The web player builds on [upstream code by Kushagra Singh and contributors](https://api.github.com/repositories/1330968562) at commit `21356206de5594ca0bdaf4680ca2db68a2287729`. See [the source notices](NOTICE.md) for credits and licences.
 
 - [GNU GPL-3.0 licence](LICENSE)
 - [Original attribution and modification notice](engine/NOTICE.md)

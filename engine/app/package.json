@@ -1,5 +1,5 @@
 {
-  "name": "@bitchord/app",
+  "name": "@mixify/app",
   "private": true,
   "type": "module",
   "scripts": {
@@ -10,7 +10,7 @@
     "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
-    "@bitchord/shared": "*",
+    "@mixify/shared": "*",
     "@tanstack/react-query": "^5.104.3",
     "@tanstack/react-virtual": "^3.14.19",
     "@uimaxbai/am-lyrics": "^1.8.2",
@@ -41,5 +41,6 @@
     "typescript": "^7.0.2",
     "vite": "^8.3.4",
     "vitest": "^5.0.4"
-  }
+  },
+  "author": "Priyanshu Sharma"
 }
